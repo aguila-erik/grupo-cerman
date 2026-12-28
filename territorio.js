@@ -1,0 +1,121 @@
+// Registro editorial. Las referencias, alcances y límites figuran en docs/SDD.md.
+const fieldNotes = [
+  {
+    id:'santiago', client:'Iberdrola Renovables', service:'sustentabilidad', photo:'restoration', size:[669,441],
+    es:{
+      sector:'Energía', label:'Santiago · 2022–2025', title:'Después del rescate, ¿qué pasa con las plantas?',
+      lead:'Trasladar una planta es apenas el primer paso. Saber si se adapta al nuevo suelo exige volver.',
+      text:'En los proyectos PE Santiago y LTE-FV Santiago, la cartera de CERMAN registra dos contratos de 36 meses. El trabajo abarcó el rescate de fauna durante el desbroce y el seguimiento de la vegetación reubicada. En campo, el equipo revisó la supervivencia de las plantas, atendió plagas y realizó labores de riego y reposición.',
+      value:'Los informes mensuales de fauna dejaron constancia de los rescates y las reubicaciones. El seguimiento de la flora permitió identificar qué ejemplares necesitaban atención.',
+      alt:'Trabajador con una planta entre dos carretillas de vivero.',caption:'Preparación de plantas para reforestación.'
+    },
+    en:{
+      sector:'Energy', label:'Santiago · 2022–2025', title:'What happens to plants after relocation?',
+      lead:'Moving a plant is only the first step. Finding out whether it takes root means coming back.',
+      text:'CERMAN’s portfolio lists two 36-month contracts for PE Santiago and LTE-FV Santiago. The work included wildlife rescue during clearing and follow-up visits to relocated plants. Crews checked plant survival, addressed pests, watered the plants and replaced specimens as needed.',
+      value:'Monthly reports documented wildlife rescues and relocations. Monitoring helped identify plants that needed care.',
+      alt:'A worker holds a seedling between two wheelbarrows.',caption:'Preparing plants for reforestation.'
+    }
+  },
+  {
+    id:'cuetzalan',client:'Maracero', service:'cumplimiento',photo:'forest-work',size:[497,373],
+    es:{
+      sector:'Infraestructura', label:'Cuetzalan · Puebla',title:'Lo que hay debajo de una línea de transmisión',
+      lead:'En el trazo de una línea eléctrica también hay plantas, animales y suelo que proteger mientras avanza la obra.',
+      text:'En la novena fase del proyecto Sur-Peninsular, el tramo de Cuetzalan enlazó la supervisión ambiental con el trabajo de las cuadrillas. CERMAN dio seguimiento a las condiciones de la autorización ambiental y trabajó en el rescate y la reubicación de flora y fauna incluidas en la NOM-059-SEMARNAT-2010.',
+      value:'La supervisión también cubrió los residuos de la obra y un programa de conservación, manejo y restauración del suelo. Así, las medidas de protección se extendieron al terreno intervenido.',
+      alt:'Una cuadrilla con cascos y chalecos entre árboles.',caption:'Recorrido de una cuadrilla en zona arbolada.'
+    },
+    en:{
+      sector:'Infrastructure', label:'Cuetzalan · Puebla', title:'What lies beneath a transmission line',
+      lead:'The route of a power line also crosses habitats. Plants, wildlife and soil need protection as construction advances.',
+      text:'During the ninth phase of the Sur-Peninsular project, the Cuetzalan section brought environmental oversight into the field. CERMAN monitored permit conditions and worked on the rescue and relocation of plants and animals listed under NOM-059-SEMARNAT-2010.',
+      value:'Supervision also covered construction waste and a soil conservation, management and restoration programme. Protection extended to the ground disturbed by the work.',
+      alt:'A crew in hard hats and safety vests among trees.',caption:'A field crew in a wooded area.'
+    }
+  },
+  {
+    id:'alchemist',client:'Alchemist Chemical',service:'estudios',photo:'field-survey',size:[1200,527],
+    es:{
+      sector:'Industria',label:'Procesos industriales',title:'Una segunda oportunidad para el agua de proceso',
+      lead:'¿Qué parte del agua residual podría volver a utilizarse en una planta industrial? Para responder, primero hay que entender cómo opera.',
+      text:'En Alchemist Chemical, CERMAN evaluó los impactos de los procesos y estudió el reciclaje de aguas residuales, el manejo de residuos y la recuperación de residuos de hidrocarburos. El trabajo incluyó capacitación en las obligaciones ambientales aplicables a la planta.',
+      value:'La evaluación dio lugar a medidas adicionales de prevención y mitigación. Los estudios identificaron opciones para el manejo del agua y los residuos.',
+      alt:'Técnico con un instrumento de medición sobre un trípode.',caption:'Levantamiento de información en campo.'
+    },
+    en:{
+      sector:'Industry',label:'Industrial processes',title:'A second use for process water',
+      lead:'How much wastewater could a plant reuse? Answering that question starts with understanding its operations.',
+      text:'At Alchemist Chemical, CERMAN assessed process impacts and studied wastewater recycling, waste management and recovery of hydrocarbon residues. The work included training on the environmental requirements that applied to the facility.',
+      value:'The assessment led to additional prevention and mitigation measures. The studies identified options for managing water and waste.',
+      alt:'A technician using a tripod-mounted instrument.',caption:'Collecting field data.'
+    }
+  }
+];
+
+function fieldJournal(lang) {
+  const es=lang==='es';
+  const links=fieldNotes.map((item,i)=>`<a href="#nota-${item.id}"><span>0${i+1}</span> ${item[lang].sector}</a>`).join('');
+  const notes=fieldNotes.map((item,i)=>{
+    const d=item[lang];
+    const variants=item.photo==='field-survey'?'srcset="assets/field-survey-640.webp 640w, assets/field-survey-1200.webp 1200w" sizes="(max-width:820px) 90vw, 43vw"':'';
+    return `<article class="field-story" tabindex="-1" id="nota-${item.id}" aria-labelledby="title-${item.id}">
+      <figure class="field-shot reveal">
+        <img loading="lazy" decoding="async" src="assets/${item.photo}-1200.webp" ${variants} width="${item.size[0]}" height="${item.size[1]}" alt="${d.alt}">
+        <figcaption>${d.caption} ${es?'Foto ilustrativa del archivo de CERMAN.':'Illustrative photograph from the CERMAN archive.'}</figcaption>
+      </figure>
+      <div class="field-text">
+        <p class="field-byline">0${i+1} &nbsp; / &nbsp; ${item.client}</p><p class="field-place">${d.label}</p>
+        <h3 id="title-${item.id}">${d.title}</h3>
+        <p class="field-lead">${d.lead}</p><p>${d.text}</p>
+        <p class="field-value"><strong>${es?'En la práctica':'In practice'}</strong>${d.value}</p>
+        <a class="pill" href="#lead" data-interest="${item.service}">${es?'Consultar un proyecto similar':'Discuss a similar project'}</a>
+      </div>
+    </article>`;
+  }).join('');
+  return `<section class="wrap sales-section case-studies field-journal" aria-labelledby="journal-title">
+    <div class="journal-nav"><h2 id="journal-title">${es?'Bitácora de campo':'Field journal'}</h2>
+    <nav aria-label="${es?'Casos por sector':'Cases by sector'}">${links}</nav></div>${notes}</section>`;
+}
+
+function installTerritory(lang) {
+  const es=lang==='es';
+  const footer=document.querySelector('footer');
+  const address=footer.querySelector('a[href*="google.com/maps"]');
+  const panel=document.createElement('section');
+  panel.className='field-location';
+  panel.setAttribute('aria-labelledby','location-title');
+  panel.innerHTML=`<div class="wrap">
+    <div><p class="field-byline">${es?'Oficina de Puebla':'Puebla office'}</p>
+    <h2 id="location-title">El Carmen</h2><p>${address.textContent}</p></div>
+    <div class="location-actions"><button type="button" aria-expanded="false" aria-controls="location-map">${es?'Ver mapa':'View map'}</button>
+    <a href="${address.href}" target="_blank" rel="noopener noreferrer">${es?'Abrir en Google Maps':'Open in Google Maps'}</a></div>
+    <div id="location-map" hidden></div></div>`;
+  // Mismo destino que el directorio. El proveedor solo recibe una petición tras pulsar «Ver mapa».
+  const slot=panel.querySelector('#location-map');
+  const button=panel.querySelector('button');
+  button.addEventListener('click',()=>{
+    const opening=slot.hidden;
+    slot.hidden=!opening;
+    button.setAttribute('aria-expanded',String(opening));
+    button.textContent=opening?(es?'Ocultar mapa':'Hide map'):(es?'Ver mapa':'View map');
+    if(!opening){slot.replaceChildren();return}
+    const map=document.createElement('iframe');
+    map.title=es?'Mapa de la oficina en Puebla':'Puebla office map';
+    map.referrerPolicy='no-referrer-when-downgrade';
+    map.src='https://maps.google.com/maps?'+new URLSearchParams({q:new URL(address.href).searchParams.get('query'),hl:lang,z:16,output:'embed'});
+    slot.append(map);
+  });
+  document.querySelector('.field-location')?.remove();
+  footer.before(panel);
+}
+
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-interest]');
+  if(!link || event.ctrlKey || event.metaKey || event.shiftKey)return;
+  const select=document.querySelector('#contact-form select[name=service]');
+  if(select && !select.value){
+    select.value=link.dataset.interest;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+});
