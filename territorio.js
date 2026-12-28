@@ -1,7 +1,7 @@
 // Registro editorial. Las referencias, alcances y límites figuran en docs/SDD.md.
 const fieldNotes = [
   {
-    id:'santiago', client:'Iberdrola Renovables', service:'sustentabilidad', photo:'restoration', size:[669,441],
+    id:'santiago', client:'Iberdrola Renovables', service:'sustentabilidad', photo:'restoration',
     es:{
       sector:'Energía', label:'Santiago · 2022–2025', title:'Después del rescate, ¿qué pasa con las plantas?',
       lead:'Trasladar una planta es apenas el primer paso. Saber si se adapta al nuevo suelo exige volver.',
@@ -18,7 +18,7 @@ const fieldNotes = [
     }
   },
   {
-    id:'cuetzalan',client:'Maracero', service:'cumplimiento',photo:'forest-work',size:[497,373],
+    id:'cuetzalan',client:'Maracero', service:'cumplimiento',photo:'forest-work',
     es:{
       sector:'Infraestructura', label:'Cuetzalan · Puebla',title:'Lo que hay debajo de una línea de transmisión',
       lead:'En el trazo de una línea eléctrica también hay plantas, animales y suelo que proteger mientras avanza la obra.',
@@ -35,13 +35,13 @@ const fieldNotes = [
     }
   },
   {
-    id:'alchemist',client:'Alchemist Chemical',service:'estudios',photo:'field-survey',size:[1200,527],
+    id:'alchemist',client:'Alchemist Chemical',service:'estudios',photo:'field-survey',
     es:{
       sector:'Industria',label:'Procesos industriales',title:'Una segunda oportunidad para el agua de proceso',
       lead:'¿Qué parte del agua residual podría volver a utilizarse en una planta industrial? Para responder, primero hay que entender cómo opera.',
       text:'En Alchemist Chemical, CERMAN evaluó los impactos de los procesos y estudió el reciclaje de aguas residuales, el manejo de residuos y la recuperación de residuos de hidrocarburos. El trabajo incluyó capacitación en las obligaciones ambientales aplicables a la planta.',
       value:'La evaluación dio lugar a medidas adicionales de prevención y mitigación. Los estudios identificaron opciones para el manejo del agua y los residuos.',
-      alt:'Técnico con un instrumento de medición sobre un trípode.',caption:'Levantamiento de información en campo.'
+      alt:'Técnica con un instrumento de medición sobre un trípode.',caption:'Levantamiento de información en campo.'
     },
     en:{
       sector:'Industry',label:'Industrial processes',title:'A second use for process water',
@@ -58,11 +58,11 @@ function fieldJournal(lang) {
   const links=fieldNotes.map((item,i)=>`<a href="#nota-${item.id}"><span>0${i+1}</span> ${item[lang].sector}</a>`).join('');
   const notes=fieldNotes.map((item,i)=>{
     const d=item[lang];
-    const variants=item.photo==='field-survey'?'srcset="assets/field-survey-640.webp 640w, assets/field-survey-1200.webp 1200w" sizes="(max-width:820px) 90vw, 43vw"':'';
+    const variants=`srcset="assets/${item.photo}-editorial-768.webp 768w, assets/${item.photo}-editorial-1536.webp 1536w" sizes="(max-width:820px) 90vw, (min-width:1600px) 640px, 42vw"`;
     return `<article class="field-story" tabindex="-1" id="nota-${item.id}" aria-labelledby="title-${item.id}">
       <figure class="field-shot reveal">
-        <img loading="lazy" decoding="async" src="assets/${item.photo}-1200.webp" ${variants} width="${item.size[0]}" height="${item.size[1]}" alt="${d.alt}">
-        <figcaption>${d.caption} ${es?'Foto ilustrativa del archivo de CERMAN.':'Illustrative photograph from the CERMAN archive.'}</figcaption>
+        <img loading="lazy" decoding="async" src="assets/${item.photo}-editorial-1536.webp" ${variants} width="1536" height="1024" alt="${d.alt}">
+        <figcaption>${d.caption} ${es?'Imagen ilustrativa recreada con IA a partir del archivo de CERMAN.':'Illustrative AI reconstruction based on CERMAN’s photo archive.'}</figcaption>
       </figure>
       <div class="field-text">
         <p class="field-byline">0${i+1} &nbsp; / &nbsp; ${item.client}</p><p class="field-place">${d.label}</p>
