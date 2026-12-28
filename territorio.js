@@ -16,6 +16,51 @@ function tags(id,lang){
  const areas=clientWork[id];
  return areas?'<div class="area-tags">'+areas.map(k=>chip(k,lang,true)).join('')+'</div>':'';
 }
+// Location labels indicate the documented office, origin or municipality, not
+// the location of contracted work unless it is explicitly labelled "project".
+const clientPlaces={
+ iberdrola:['Grupo: Bilbao, País Vasco, España · proyectos en México (2021–2025)','Group: Bilbao, Basque Country, Spain · projects in Mexico (2021–2025)'],
+ alchemist:['Puebla, Puebla, México','Puebla, Puebla, Mexico'],
+ cfe:['Sede: Ciudad de México, México','Headquarters: Mexico City, Mexico'],
+ siiep:['Ciudad de México, México','Mexico City, Mexico'],
+ 'santa-catarina':['Santa Catarina Tlaltempan, Puebla, México','Santa Catarina Tlaltempan, Puebla, Mexico'],
+ tecamachalco:['Tecamachalco, Puebla, México','Tecamachalco, Puebla, Mexico'],
+ spectrum:['Ciudad de México, México','Mexico City, Mexico'],
+ lubyrec:['Huejotzingo, Puebla, México','Huejotzingo, Puebla, Mexico'],
+ reciklan:['Hermosillo, Sonora, México','Hermosillo, Sonora, Mexico'],
+ 'martinez-luna':['Mexicali, Baja California, México','Mexicali, Baja California, Mexico'],
+ aosenuma:['Ciudad de México, México','Mexico City, Mexico'],
+ 'red-ambiental':['Monterrey, Nuevo León, México','Monterrey, Nuevo León, Mexico']
+};
+function clientPlace(id,lang){
+ const place=clientPlaces[id];
+ return place?'<p class="client-place">'+place[lang==='es'?0:1]+'</p>':'';
+}
+const projectReferences=[
+ {id:'ocean',name:'Ocean B&M de México',areas:['estudios','cumplimiento','sustentabilidad'],es:['Sector industrial','Estudio de riesgo y remediación ambiental, manejo de residuos, medidas de mitigación, capacitación y supervisión.'],en:['Industrial sector','Risk and remediation studies, waste management, mitigation measures, training and oversight.']},
+ {id:'cerro',name:'Cerro San Felipe el Tanque',areas:['estudios','cumplimiento','sustentabilidad'],es:['Palmar de Bravo, Puebla, México','MIA particular y ETJ para aprovechamiento de materiales pétreos, supervisión ambiental, gestión ante PROFEPA y rescate de fauna.'],en:['Palmar de Bravo, Puebla, Mexico','Project-specific impact assessment and ETJ for quarrying, environmental oversight, liaison with PROFEPA and wildlife rescue.']},
+ {id:'venta',name:'FV Cuyoaco · Energías Renovables Venta III',areas:['cumplimiento','sustentabilidad'],es:['Cuyoaco, Puebla, México · 2021–2024','Vigilancia ambiental, monitoreo y rescate de fauna, conservación de suelos, gestión de residuos e informes.'],en:['Cuyoaco, Puebla, Mexico · 2021–2024','Environmental oversight, wildlife monitoring and rescue, soil conservation, waste management and reporting.']},
+ {id:'hermosillo',name:'FV Hermosillo · Iberdrola Renovables Noroeste',areas:['cumplimiento','sustentabilidad'],es:['Hermosillo, Sonora, México · 2021–2025','Rescate y reubicación de fauna, vivero temporal, mantenimiento de flora, seguimiento de plantaciones y monitoreo de ruido.'],en:['Hermosillo, Sonora, Mexico · 2021–2025','Wildlife rescue and relocation, temporary nursery, flora maintenance, plantation monitoring and noise monitoring.']},
+ {id:'pier',name:'PE PIER II',areas:['cumplimiento','sustentabilidad'],es:['Puebla, México · 2021–2023','Producción de planta en vivero, reforestación, mantenimiento y seguimiento de medidas ambientales.'],en:['Puebla, Mexico · 2021–2023','Nursery plant production, reforestation, maintenance and monitoring of environmental measures.']},
+ {id:'santiago-eolico',name:'PE Santiago · Iberdrola Renovables Bajío',areas:['cumplimiento','sustentabilidad'],es:['San Felipe, Guanajuato, México · 2021–2025','Vigilancia ambiental, rescate de fauna, seguimiento de vegetación reubicada, reforestación y conservación de suelos.'],en:['San Felipe, Guanajuato, Mexico · 2021–2025','Environmental oversight, wildlife rescue, monitoring relocated vegetation, reforestation and soil conservation.']}
+];
+function documentedProjects(lang){
+ const es=lang==='es';
+ return '<section class="project-references"><h2>'+(es?'Más experiencia en territorio':'More experience in the field')+'</h2><div class="project-grid">'+projectReferences.map(c=>'<article class="project-reference"><p class="client-place">'+c[lang][0]+'</p><h3>'+c.name+'</h3><div class="area-tags">'+c.areas.map(a=>chip(a,lang,true)).join('')+'</div><p>'+c[lang][1]+'</p></article>').join('')+'</div></section>';
+}
+function teamDisciplines(lang){
+ const es=lang==='es';
+ const groups=es?[
+  ['Territorio y biodiversidad','Biología, geografía, ingeniería forestal, hidrología y arqueología.'],
+  ['Ingeniería y operación','Ingeniería ambiental, civil y electromecánica; topografía.'],
+  ['Sociedad y cumplimiento','Sociología, antropología y derecho.']
+ ]:[
+  ['Territory and biodiversity','Biology, geography, forestry engineering, hydrology and archaeology.'],
+  ['Engineering and operations','Environmental, civil and electromechanical engineering; surveying.'],
+  ['Society and compliance','Sociology, anthropology and law.']
+ ];
+ return '<section class="wrap sales-section team-disciplines"><h2>'+(es?'Un equipo multidisciplinario':'A multidisciplinary team')+'</h2><p class="discipline-intro">'+(es?'Experiencia que reúne distintas especialidades para atender proyectos energéticos, industriales, mineros, turísticos e infraestructura inmobiliaria.':'Expertise across disciplines for energy, industrial, mining, tourism and real estate infrastructure projects.')+'</p><div class="outcome-grid">'+groups.map(g=>'<article class="sales-card"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>').join('')+'</div></section>';
+}
 function applicationLink(data,es){
  const lines=[data.name,data.email,data.role,'CV: '+data.cv,'',data.message];
  const subject=(es?'Postulación':'Application')+' · '+data.role+' · '+data.name;

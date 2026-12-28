@@ -179,3 +179,25 @@ details[open] .when-closed,details:not([open]) .when-open{display:none}
  #main .contact #career-form .pill{white-space:normal}
  #clientes .brand-item{width:clamp(132px,40vw,190px)!important}
 }
+#main .motion-item {
+  opacity:.32;
+  translate:0 24px;
+  transition:opacity .65s ease, translate .72s cubic-bezier(.22,.68,.25,1);
+  transition-delay:var(--motion-delay,0ms);
+}
+#main .motion-item.motion-in,#main .motion-item:focus-within {
+  opacity:1;
+  translate:0 0;
+}
+#main .client-place{font-size:.82rem;color:#01528c;font-weight:600;line-height:1.5;margin:.65rem 0}
+.project-references{margin-top:clamp(44px,7vw,96px)}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2vw,30px);margin-top:25px}
+.project-reference{background:#fff;border-top:3px solid #33ad31;border-radius:0 0 12px 12px;padding:clamp(18px,2.3vw,32px);box-shadow:0 12px 32px #01528c0a}
+.project-reference h3{font-size:clamp(1.05rem,1.3vw,1.4rem);line-height:1.35;margin:.35rem 0 .8rem;color:#01528c}
+.project-reference p:last-child{line-height:1.65;margin-bottom:0}
+.team-disciplines .discipline-intro{max-width:70ch;line-height:1.65;margin:1rem 0 2rem}
+@media(max-width:1000px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.project-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+ #main .motion-item{opacity:1;translate:none;transition:none}
+}
