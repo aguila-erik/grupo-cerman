@@ -30,11 +30,12 @@ const clientPlaces={
  reciklan:['Hermosillo, Sonora, México','Hermosillo, Sonora, Mexico'],
  'martinez-luna':['Mexicali, Baja California, México','Mexicali, Baja California, Mexico'],
  aosenuma:['Ciudad de México, México','Mexico City, Mexico'],
- 'red-ambiental':['Monterrey, Nuevo León, México','Monterrey, Nuevo León, Mexico']
+ 'red-ambiental':['Monterrey, Nuevo León, México','Monterrey, Nuevo León, Mexico'],
+ bernabe:['Puebla, Puebla, México','Puebla, Puebla, Mexico']
 };
 function clientPlace(id,lang){
  const place=clientPlaces[id];
- return place?'<p class="client-place">'+place[lang==='es'?0:1]+'</p>':'';
+ return '<p class="client-place">'+brandIcons.ubicacion+'<span>'+(place?place[lang==='es'?0:1]:(lang==='es'?'Ubicación por confirmar':'Location pending confirmation'))+'</span></p>';
 }
 const projectReferences=[
  {id:'ocean',name:'Ocean B&M de México',areas:['estudios','cumplimiento','sustentabilidad'],es:['Sector industrial','Estudio de riesgo y remediación ambiental, manejo de residuos, medidas de mitigación, capacitación y supervisión.'],en:['Industrial sector','Risk and remediation studies, waste management, mitigation measures, training and oversight.']},
@@ -46,7 +47,7 @@ const projectReferences=[
 ];
 function documentedProjects(lang){
  const es=lang==='es';
- return '<section class="project-references"><h2>'+(es?'Más experiencia en territorio':'More experience in the field')+'</h2><div class="project-grid">'+projectReferences.map(c=>'<article class="project-reference"><p class="client-place">'+c[lang][0]+'</p><h3>'+c.name+'</h3><div class="area-tags">'+c.areas.map(a=>chip(a,lang,true)).join('')+'</div><p>'+c[lang][1]+'</p></article>').join('')+'</div></section>';
+ return '<section class="project-references"><h2>'+(es?'Más experiencia en territorio':'More experience in the field')+'</h2><div class="project-grid">'+projectReferences.map(c=>'<article class="project-reference"><p class="client-place">'+brandIcons.ubicacion+'<span>'+c[lang][0]+'</span></p><h3>'+c.name+'</h3><div class="area-tags">'+c.areas.map(a=>chip(a,lang,true)).join('')+'</div><p>'+c[lang][1]+'</p></article>').join('')+'</div></section>';
 }
 function teamDisciplines(lang){
  const es=lang==='es';
@@ -59,10 +60,10 @@ function teamDisciplines(lang){
   ['Engineering and operations','Environmental, civil and electromechanical engineering; surveying.'],
   ['Society and compliance','Sociology, anthropology and law.']
  ];
- return '<section class="wrap sales-section team-disciplines"><h2>'+(es?'Un equipo multidisciplinario':'A multidisciplinary team')+'</h2><p class="discipline-intro">'+(es?'Experiencia que reúne distintas especialidades para atender proyectos energéticos, industriales, mineros, turísticos e infraestructura inmobiliaria.':'Expertise across disciplines for energy, industrial, mining, tourism and real estate infrastructure projects.')+'</p><div class="outcome-grid">'+groups.map(g=>'<article class="sales-card"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>').join('')+'</div></section>';
+ return '<section class="wrap sales-section team-disciplines"><h2>'+(es?'Un equipo multidisciplinario':'A multidisciplinary team')+'</h2><p class="discipline-intro">'+(es?'Experiencia que reúne distintas especialidades para atender proyectos energéticos, industriales, mineros, turísticos e infraestructura inmobiliaria.':'Expertise across disciplines for energy, industrial, mining, tourism and real estate infrastructure projects.')+'</p><div class="outcome-grid">'+groups.map((g,i)=>'<article class="sales-card"><span class="discipline-icon">'+brandIcons[['plantas','operacion','gestion-social'][i]]+'</span><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>').join('')+'</div></section>';
 }
 function applicationLink(data,es){
- const lines=[data.name,data.email,data.role,'CV: '+data.cv,'',data.message];
+ const lines=[data.name,data.email,data.role,(data.cv?'CV: '+data.cv:(es?'CV: adjuntar archivo PDF antes de enviar.':'CV: attach PDF before sending.')),'',data.message];
  const subject=(es?'Postulación':'Application')+' · '+data.role+' · '+data.name;
  return 'mailto:contacto@grupocerman.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
 }
@@ -75,11 +76,11 @@ function bindCareers(lang){
    const data=Object.fromEntries(new FormData(form));
    let url;
    try{url=new URL(data.cv)}catch{}
-   if(!url||url.protocol!=='https:'||url.username||url.password||!url.hostname.includes('.')){
+   if(data.cv&&(!url||url.protocol!=='https:'||url.username||url.password||!url.hostname.includes('.'))){
      cv.setCustomValidity(es?'Escribe un enlace público que empiece con https://':'Enter a public link starting with https://');
      cv.reportValidity();return;
    }
-   form.querySelector('[role=status]').textContent=es?'Revisa el correo y pulsa Enviar. Si tu aplicación no se abrió, escribe a contacto@grupocerman.com con el enlace a tu CV.':'Review the email and press Send. If your email app did not open, send your CV link to contacto@grupocerman.com.';
+   form.querySelector('[role=status]').textContent=es?'Adjunta tu CV en PDF al correo y pulsa Enviar allí. Si el correo no se abrió, escribe a contacto@grupocerman.com.':'Attach your CV PDF to the email and press Send there. If your email app did not open, write to contacto@grupocerman.com.';
    location.href=applicationLink(data,es);
  });
 }
@@ -152,9 +153,9 @@ function fieldJournal(lang) {
       <div class="field-text">
         <p class="field-byline">0${i+1} &nbsp; / &nbsp; ${item.client}</p><p class="field-place">${d.label}</p>
         ${tags(item.id,lang)}<h3 id="title-${item.id}">${d.title}</h3>
-        <p class="field-lead">${d.lead}</p><p>${d.text}</p>
+        <p class="field-lead">${d.lead}</p><details class="story-detail"><summary>${es?'Leer caso completo':'Read full case'}<span aria-hidden="true">+</span></summary><p>${d.text}</p>
         <p class="field-value"><strong>${es?'En la práctica':'In practice'}</strong>${d.value}</p>
-        <a class="pill" href="#lead" data-interest="${item.service}">${es?'Consultar un proyecto similar':'Discuss a similar project'}</a>
+        <a class="pill" href="#lead" data-interest="${item.service}">${es?'Consultar un proyecto similar':'Discuss a similar project'}</a></details>
       </div>
     </article>`;
   }).join('');
