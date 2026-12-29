@@ -164,7 +164,7 @@ function fieldJournal(lang) {
     <nav aria-label="${es?'Casos por sector':'Cases by sector'}">${links}</nav></div>${notes}</section>`;
 }
 
-function installTerritory(lang) {
+function installTerritory(lang, route) {
   const es=lang==='es';
   const footer=document.querySelector('footer');
   const address=footer.querySelector('a[href*="google.com/maps"]');
@@ -174,8 +174,8 @@ function installTerritory(lang) {
   panel.innerHTML=`<div class="wrap">
     <div><p class="field-byline">${es?'Oficina de Puebla':'Puebla office'}</p>
     <h2 id="location-title">El Carmen</h2><p>${address.textContent}</p>
-    <div class="location-actions"><a class="pill" href="${address.href}" target="_blank" rel="noopener noreferrer">${es?'Abrir en Google Maps':'Open in Google Maps'}</a></div></div>
-    <div id="location-map"></div></div>`;
+    ${route!=='inicio'?`<div class="location-actions"><a class="pill" href="${address.href}" target="_blank" rel="noopener noreferrer">${es?'Abrir en Google Maps':'Open in Google Maps'}</a></div>`:''}</div></div>
+    <div id="location-map"></div>`;
   const map=document.createElement('iframe');
   map.title=es?'Mapa de la oficina en Puebla':'Puebla office map';
   map.loading='lazy';map.referrerPolicy='no-referrer-when-downgrade';

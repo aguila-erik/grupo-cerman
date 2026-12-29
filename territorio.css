@@ -295,3 +295,29 @@ footer a{transition:color .2s ease,transform .2s ease}footer a:not(.footer-logo)
 #main .field-journal .field-text{max-width:none;position:relative;z-index:1}
 #main .contact-fern-coil{left:-5%;bottom:-21%;width:clamp(190px,23vw,350px)}
 @media(max-width:760px){#main .contact-fern-coil{left:-46px;bottom:-70px;width:145px}}
+
+
+/* 1.6.1: office map full bleed, botanical artwork both visible. */
+.field-location{padding:clamp(2.6rem,5.5vw,5rem) 0 0;overflow:hidden}
+.field-location>.wrap{display:block;padding-bottom:clamp(1.8rem,4vw,3.8rem)}
+.field-location #location-map{width:100%;max-width:none;margin:0!important;padding:3px 0!important;border-radius:0;height:clamp(300px,32vw,500px)}
+.field-location #location-map iframe{border-radius:0!important}
+#main .contact .contact-grid{padding-bottom:clamp(165px,19vw,260px)}
+#main .contact-fern-coil{left:clamp(-45px,-2vw,-10px);bottom:clamp(-100px,-7vw,-45px);width:clamp(205px,26vw,390px);transform:rotate(13deg)}
+#main .contact-fern-mature{right:clamp(-45px,-2vw,-10px);top:auto;bottom:clamp(-90px,-6vw,-35px);width:clamp(220px,27vw,400px);transform:rotate(-18deg)}
+@media(max-width:760px){
+  .field-location #location-map{height:340px}
+  #main .contact .contact-grid{padding-bottom:165px}
+  #main .contact-fern-coil{left:-18px;bottom:-47px;width:clamp(145px,32vw,235px)}
+  #main .contact-fern-mature{right:-17px;bottom:-38px;width:clamp(150px,34vw,245px)}
+}
+/* Keep botanical silhouettes in a dedicated lower margin, away from copy. */
+#main .contact.nature-section{padding-bottom:clamp(220px,22vw,330px)!important}
+#main .contact .contact-grid{padding-bottom:0!important}
+#main .contact-fern-coil{width:clamp(190px,20vw,310px);bottom:clamp(-105px,-7vw,-55px)}
+#main .contact-fern-mature{width:clamp(200px,21vw,325px);bottom:clamp(-75px,-5vw,-35px)}
+@media(max-width:760px){
+  #main .contact.nature-section{padding-bottom:190px!important}
+  #main .contact-fern-coil{bottom:-48px;width:clamp(145px,32vw,210px)}
+  #main .contact-fern-mature{bottom:-43px;width:clamp(150px,34vw,220px)}
+}
