@@ -390,3 +390,10 @@ footer{position:sticky;bottom:0;z-index:0}
 #main .team-principles .principle-card p{font-size:17px;line-height:1.55;color:inherit!important;margin:0}
 @media(max-width:1000px){#main .team-principles .principles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#main .team-principles .principles-grid{grid-template-columns:1fr}#main .team-principles .principle-card{min-height:270px}#main .team-purpose .purpose-card{min-height:0}}
+
+/* v21 — Regla CERMAN: texto blanco solo sobre foto oscurecida.
+   Foto clara = bajar brillo, no poner placa azul.
+   Base: brightness(.62) contrast(1.08) saturate(.92).
+   Prueba: título y párrafo se leen sin esfuerzo a brazo extendido. */
+#main .cer-frame>img{filter:brightness(.62) contrast(1.08) saturate(.92)!important}
+#main .hero-copy,#main .landing-copy{text-shadow:0 2px 22px rgba(0,18,28,.72),0 1px 3px rgba(0,18,28,.8)}
