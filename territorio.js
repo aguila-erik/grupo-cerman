@@ -155,7 +155,7 @@ function fieldJournal(lang) {
         ${tags(item.id,lang)}<h3 id="title-${item.id}">${d.title}</h3>
         <p class="field-lead">${d.lead}</p><details class="story-detail"><summary>${es?'Leer caso completo':'Read full case'}<span aria-hidden="true">+</span></summary><p>${d.text}</p>
         <p class="field-value"><strong>${es?'En la práctica':'In practice'}</strong>${d.value}</p>
-        <a class="pill" href="#lead" data-interest="${item.service}">${es?'Consultar un proyecto similar':'Discuss a similar project'}</a></details>
+</details>
       </div>
     </article>`;
   }).join('');

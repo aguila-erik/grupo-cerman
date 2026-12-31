@@ -349,3 +349,9 @@ footer a{transition:color .2s ease,transform .2s ease}footer a:not(.footer-logo)
 footer{position:sticky;bottom:0;z-index:0}
 @media(max-width:760px){footer{position:static}#main .sales-section{padding-block:64px}}
 @media(prefers-reduced-motion:reduce){#main .field-shot img,#main .sales-card,#main .need-card,#main .portfolio-project{transition:none!important;clip-path:none!important;transform:none!important}}
+
+/* v1.8 — sin placa azul en heros; loader bilingüe */
+#main .hero-copy,#main .landing-copy{background:none!important;box-shadow:none!important;border:0!important}
+#main .hero-image:after,#main .hero-reel:after,#main .landing-bg:before,#main .landing-bg:after{background:none!important;content:none!important}
+#main .hero-copy,#main .landing-copy{text-shadow:0 2px 18px rgba(0,20,32,.55)}
+.loader.lang-en [data-piece="10"]{display:none!important}
