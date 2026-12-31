@@ -355,3 +355,38 @@ footer{position:sticky;bottom:0;z-index:0}
 #main .hero-image:after,#main .hero-reel:after,#main .landing-bg:before,#main .landing-bg:after{background:none!important;content:none!important}
 #main .hero-copy,#main .landing-copy{text-shadow:0 2px 18px rgba(0,20,32,.55)}
 .loader.lang-en [data-piece="10"]{display:none!important}
+
+
+/* v20 — principios/misión contrastantes, contacto junto al mapa, hero sin shade */
+#main .cer-photos:after{content:none!important;background:none!important}
+#main .cer-frame>img{filter:brightness(.94) contrast(1.05) saturate(1.02)!important}
+#main .contact .details{display:none!important}
+#main .field-location .location-details{display:grid;gap:.65rem;margin:1.2rem 0}
+#main .field-location .location-details a{display:flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+#main .field-location .location-details .brand-icon{width:24px;height:24px;flex:none;color:#feb803}
+#main .team-purpose .purpose-grid{gap:20px}
+#main .team-purpose .purpose-card{position:relative;overflow:hidden;padding:clamp(28px,4vw,48px);border:0!important;min-height:320px}
+#main .team-purpose .purpose-0{background:#feb803!important;color:#17202a!important}
+#main .team-purpose .purpose-1{background:#fff!important;color:#03273d!important}
+#main .team-purpose .purpose-card h3{font-size:clamp(34px,4vw,54px);margin:70px 0 18px;color:inherit!important}
+#main .team-purpose .purpose-card p{font-size:clamp(17px,1.5vw,21px);line-height:1.65;color:inherit!important}
+#main .purpose-icon{position:absolute;top:24px;left:24px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#01528c;color:#fff}
+#main .purpose-1 .purpose-icon{background:#33ad31}
+#main .purpose-icon .brand-icon{width:30px;height:30px}
+#main .purpose-arrow{position:absolute;top:18px;right:26px;font-size:54px;line-height:1;font-weight:700;color:#01528c}
+#main .team-principles .principles-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#main .team-principles .principle-card{position:relative;min-height:340px;padding:24px;border-radius:22px!important;border:0!important;box-shadow:0 18px 40px rgba(0,34,56,.12)!important;display:flex;flex-direction:column}
+#main .team-principles .principle-0{background:#01528c!important;color:#fff!important}
+#main .team-principles .principle-1{background:#feb803!important;color:#17202a!important}
+#main .team-principles .principle-2{background:#e7f4e7!important;color:#03273d!important}
+#main .team-principles .principle-3{background:#002238!important;color:#fff!important}
+#main .principle-top{display:flex;align-items:center;gap:12px}
+#main .principle-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);color:currentColor}
+#main .principle-1 .principle-icon,#main .principle-2 .principle-icon{background:#01528c;color:#fff}
+#main .principle-icon .brand-icon{width:29px;height:29px}
+#main .principle-num{font-weight:800;letter-spacing:.12em;opacity:.75}
+#main .principle-arrow{margin-left:auto;font-size:34px;line-height:1}
+#main .team-principles .principle-card h3{font-size:clamp(25px,2.3vw,36px);line-height:1.08;margin:auto 0 14px;color:inherit!important}
+#main .team-principles .principle-card p{font-size:17px;line-height:1.55;color:inherit!important;margin:0}
+@media(max-width:1000px){#main .team-principles .principles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#main .team-principles .principles-grid{grid-template-columns:1fr}#main .team-principles .principle-card{min-height:270px}#main .team-purpose .purpose-card{min-height:0}}

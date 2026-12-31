@@ -172,9 +172,10 @@ function installTerritory(lang, route) {
   panel.className='field-location';
   panel.setAttribute('aria-labelledby','location-title');
   panel.innerHTML=`<div class="wrap">
-    <div><p class="field-byline">${es?'Oficina de Puebla':'Puebla office'}</p>
+    <div class="location-contact"><p class="field-byline">${es?'Contacto · Oficina de Puebla':'Contact · Puebla office'}</p>
     <h2 id="location-title">El Carmen</h2><p>${address.textContent}</p>
-    ${route!=='inicio'?`<div class="location-actions"><a class="pill" href="${address.href}" target="_blank" rel="noopener noreferrer">${es?'Abrir en Google Maps':'Open in Google Maps'}</a></div>`:''}</div></div>
+    <div class="location-details"><a href="mailto:contacto@grupocerman.com">${brandIcons.correo||''}<span>contacto@grupocerman.com</span></a><a href="https://wa.me/522214384145" target="_blank" rel="noopener noreferrer">${brandIcons.whatsapp||''}<span>WhatsApp · +52 221 438 4145</span></a></div>
+    <div class="location-actions"><a class="pill" href="${address.href}" target="_blank" rel="noopener noreferrer">${es?'Abrir en Google Maps':'Open in Google Maps'}</a></div></div></div>
     <div id="location-map"></div>`;
   const map=document.createElement('iframe');
   map.title=es?'Mapa de la oficina en Puebla':'Puebla office map';
